@@ -1,0 +1,60 @@
+attention:
+  supervise_label: 1
+  require_same_split_pair: true
+  require_confirmed_video_pair_rule: true
+  frame_number_policy: unknown_recorded_not_invented
+  no_registration_correction: true
+  rgb:
+    native_size: 256
+    working_size: 128
+    roi_widths_native:
+    - 32
+    - 40
+    - 48
+    primary_roi_width_native: 40
+    max_translation_native_px: 2.0
+    max_roi_estimate_disagreement_native_px: 1.0
+    min_unshifted_outer_ncc: 0.9
+    exclude_previous_review_57: true
+    ecc_iterations: 50
+    ecc_epsilon: 1.0e-05
+    ecc_gaussian_size: 5
+  error:
+    native_size: 1024
+    working_size: 256
+    erosion_kernels_working:
+    - 3
+    - 5
+    - 7
+    primary_erosion_kernel_working: 5
+    excluded_seam_columns_working:
+    - 127
+    - 128
+    - 129
+    max_translation_native_px: 4.0
+    max_original_reconstruction_disagreement_native_px: 3.0
+    max_erosion_estimate_disagreement_native_px: 4.0
+    min_unshifted_uv_ncc: 0.9
+    min_visibility_iou: 0.9
+    min_valid_canvas_fraction: 0.05
+    min_retained_common_visibility_fraction: 0.7
+    require_stored_pair_difference_exact: true
+    require_stored_pair_mask_exact: true
+    ecc_iterations: 100
+    ecc_epsilon: 1.0e-05
+    ecc_gaussian_size: 5
+  target:
+    rgb: mean_channels(abs(fake_rgb_float32-real_rgb_float32))/255
+    error: mean_channels(abs(fake_original_uv_float32-real_original_uv_float32))/255
+    normalization: fixed_uint8_full_scale
+    scale: 255.0
+    per_pair_minmax: false
+    minimum_signal_gate: false
+    uv_valid_mask: eroded_common_visibility_minus_seam
+    resize: area
+    mask_aware_resize: resize(T*M)/max(resize(M),epsilon)
+    mask_epsilon: 1.0e-06
+    minimum_resized_valid_fraction: 0.95
+    transform_rule: identical_geometric_augmentation_for_real_fake_target_and_mask_within_each_stream
+    rgb_to_uv_transform: forbidden
+    inference_uses_target: false

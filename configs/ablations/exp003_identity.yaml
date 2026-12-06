@@ -1,0 +1,5 @@
+base: ../exp002.yaml
+experiment_id: EXP-003-identity
+model:
+  attention:
+    mode: identity

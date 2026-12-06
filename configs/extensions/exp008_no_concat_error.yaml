@@ -1,0 +1,7 @@
+base: exp007_cross_error.yaml
+experiment_id: EXP-008-no-concat-error
+model:
+  fusion:
+    type: none
+  cross_attention:
+    classifier_path: query_only

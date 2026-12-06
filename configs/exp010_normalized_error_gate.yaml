@@ -1,0 +1,7 @@
+base: extensions/exp008_no_concat_error.yaml
+experiment_id: EXP-010-normalized-error-gate
+model:
+  gate_stabilization:
+    type: normalize_joint_hidden
+    normalization: nonaffine_channel_layernorm
+    epsilon: 1.0e-5

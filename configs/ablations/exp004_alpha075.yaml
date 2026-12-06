@@ -1,0 +1,4 @@
+base: ../exp002.yaml
+experiment_id: EXP-004-alpha075
+loss:
+  alpha: 0.75

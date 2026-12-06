@@ -1,0 +1,8 @@
+base: exp002.yaml
+experiment_id: EXP-011-rgb-shared-error-target
+coordinate_experiment:
+  original_input: rgb_crop
+  both_attention_targets: error_difference
+  both_supervision_flags: frozen_error_attention_loss_enabled
+  coordinate_warp: none
+  interpretation: deliberate_RGB_feature_UV_target_coordinate_mismatch

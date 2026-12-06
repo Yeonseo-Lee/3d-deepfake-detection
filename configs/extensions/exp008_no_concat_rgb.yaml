@@ -1,0 +1,7 @@
+base: exp007_cross_rgb.yaml
+experiment_id: EXP-008-no-concat-rgb
+model:
+  fusion:
+    type: none
+  cross_attention:
+    classifier_path: query_only

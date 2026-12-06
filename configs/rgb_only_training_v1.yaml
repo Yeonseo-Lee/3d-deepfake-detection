@@ -1,0 +1,23 @@
+base: full_training_v1.yaml
+version: RGB-ONLY-001
+experiment_order: [EXP-015-rgb-only]
+model_configs: [configs/exp015_rgb_only.yaml]
+reference_run: experiments/FULL-20261116T090054Z-seed42-v1
+data_scope:
+  train_images: 3050
+  validation_images: 1526
+  test_images: 508
+  test_images_allowed: true
+  test_access: only_after_best_selection_is_frozen
+initialization: imagenet_backbone_and_classifier_exactly_matched_to_EXP001
+preflight:
+  subset_images: 24
+  steps: 150
+  minimum_relative_ce_decrease: 0.5
+  minimum_eval_accuracy: 0.95
+  shape_atol: 1.0e-6
+  shape_rtol: 1.0e-6
+progress:
+  mininterval_seconds: 1.0
+logging:
+  attention_visualization_retention: []

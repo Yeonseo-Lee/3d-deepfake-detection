@@ -1,0 +1,6 @@
+base: model_common.yaml
+experiment_id: EXP-002
+model:
+  attention:
+    enabled: true
+    mode: residual

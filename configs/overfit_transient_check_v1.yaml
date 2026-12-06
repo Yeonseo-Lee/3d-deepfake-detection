@@ -1,0 +1,9 @@
+version: OVERFIT-TRANSIENT-001
+purpose: Investigate observed intermediate loss spikes; preserve all primary results
+replay_steps:
+  EXP-001: 240
+  EXP-002: 150
+bn_calibration_batches: 30
+bn_calibration_momentum: cumulative_average
+sources: same_fixed_24_train_images_only
+save_calibrated_weights: false

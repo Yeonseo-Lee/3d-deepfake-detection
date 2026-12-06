@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "scope": "Portable rebuilt experiments: inference, evaluation, and fresh training of all conditions.",
+  "organization_run": "provenance",
+  "experiments": [
+    {
+      "id": "EXP-001",
+      "suite": "baseline",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/exp001.yaml",
+      "resolved_config": "records/EXP-001/config.yaml",
+      "resolved_config_sha256": "304bd763c234273d977df53f823846e48b9f24da13a1f1b94fc8d35a6d37b97a",
+      "run": "records/EXP-001",
+      "completed_record": "records/EXP-001/completed.json",
+      "checkpoint": "checkpoints/EXP-001.pt",
+      "checkpoint_sha256": "40b7d7a6c31ec675d786e8c73b1203ac88cdeb1102e1923250b7287d4a355bdd",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-001",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-002",
+      "suite": "baseline",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/exp002.yaml",
+      "resolved_config": "records/EXP-002/config.yaml",
+      "resolved_config_sha256": "85d7475cfcb628ba19fdecbbd316d9118d9dad83152c306b7c43c11f19e155b4",
+      "run": "records/EXP-002",
+      "completed_record": "records/EXP-002/completed.json",
+      "checkpoint": "checkpoints/EXP-002.pt",
+      "checkpoint_sha256": "0c1c687f14ecba8f6be44e49057d0930d0822dc9aa94ac5fff4b07df8a259906",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-002",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-003-multiplicative",
+      "suite": "ablation",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/ablations/exp003_multiplicative.yaml",
+      "resolved_config": "records/EXP-003-multiplicative/config.yaml",
+      "resolved_config_sha256": "6ef418e6193d09056d72f8815b96f58aad2ee22cc025b6a2a8963c4a664f1796",
+      "run": "records/EXP-003-multiplicative",
+      "completed_record": "records/EXP-003-multiplicative/completed.json",
+      "checkpoint": "checkpoints/EXP-003-multiplicative.pt",
+      "checkpoint_sha256": "22ad46d3d348a376e2be723792e68a8416489197459d7c0c8f04f9b1a070d42e",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-003-multiplicative",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-003-identity",
+      "suite": "ablation",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/ablations/exp003_identity.yaml",
+      "resolved_config": "records/EXP-003-identity/config.yaml",
+      "resolved_config_sha256": "9c30cf6be7fb6d12e5dcd4817ec922f25b3e77ec854c3c79b697df825d74b05c",
+      "run": "records/EXP-003-identity",
+      "completed_record": "records/EXP-003-identity/completed.json",
+      "checkpoint": "checkpoints/EXP-003-identity.pt",
+      "checkpoint_sha256": "3f831ed9c4a7edaf6b4ce9435efe6f6566f55b5178de2957f484c86503e14126",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-003-identity",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-004-alpha025",
+      "suite": "ablation",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/ablations/exp004_alpha025.yaml",
+      "resolved_config": "records/EXP-004-alpha025/config.yaml",
+      "resolved_config_sha256": "ac23a6cc1374fd144af386cce25138d83f3e3382c0ae78cd220b64c7462728c1",
+      "run": "records/EXP-004-alpha025",
+      "completed_record": "records/EXP-004-alpha025/completed.json",
+      "checkpoint": "checkpoints/EXP-004-alpha025.pt",
+      "checkpoint_sha256": "584659e5001c03168c891b75c3e8d2aba7447603ebabd94bffe7b30bf954ad91",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-004-alpha025",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.25
+      }
+    },
+    {
+      "id": "EXP-004-alpha075",
+      "suite": "ablation",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/ablations/exp004_alpha075.yaml",
+      "resolved_config": "records/EXP-004-alpha075/config.yaml",
+      "resolved_config_sha256": "b7cf7d20ee5a30938021cd61c5f36e19a12d01d990beeaf789d3d9d8277b1732",
+      "run": "records/EXP-004-alpha075",
+      "completed_record": "records/EXP-004-alpha075/completed.json",
+      "checkpoint": "checkpoints/EXP-004-alpha075.pt",
+      "checkpoint_sha256": "480dc8ad7ead1e1c94e84ed0702ec7f244ddf3bf3a1de8003e276618e179f97e",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-004-alpha075",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.75
+      }
+    },
+    {
+      "id": "EXP-004-alpha100",
+      "suite": "ablation",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/ablations/exp004_alpha100.yaml",
+      "resolved_config": "records/EXP-004-alpha100/config.yaml",
+      "resolved_config_sha256": "f02a1c7eba26df8cc42fcc5508b312da35369aad88aa3ba2e17d49cdcc724e6b",
+      "run": "records/EXP-004-alpha100",
+      "completed_record": "records/EXP-004-alpha100/completed.json",
+      "checkpoint": "checkpoints/EXP-004-alpha100.pt",
+      "checkpoint_sha256": "32c490aec500d77d61bc3ec9b12548fc67170d83e27846bb01c5ade45fb8d939",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-004-alpha100",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 1.0
+      }
+    },
+    {
+      "id": "EXP-005-mean",
+      "suite": "ablation",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/ablations/exp005_mean.yaml",
+      "resolved_config": "records/EXP-005-mean/config.yaml",
+      "resolved_config_sha256": "dc17594fa013725768b2a86e411a9440aa9ad32d29cc232732e689df6b039c67",
+      "run": "records/EXP-005-mean",
+      "completed_record": "records/EXP-005-mean/completed.json",
+      "checkpoint": "checkpoints/EXP-005-mean.pt",
+      "checkpoint_sha256": "4f115280d122d34edf182711e1c4ffb22115cc2b89e847dd3ca92567a8994894",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-005-mean",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-005-max",
+      "suite": "ablation",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/ablations/exp005_max.yaml",
+      "resolved_config": "records/EXP-005-max/config.yaml",
+      "resolved_config_sha256": "97c427d07900c96286ec646cfc48d1ced3b3cc17df6754fd631626f3128897b9",
+      "run": "records/EXP-005-max",
+      "completed_record": "records/EXP-005-max/completed.json",
+      "checkpoint": "checkpoints/EXP-005-max.pt",
+      "checkpoint_sha256": "7a7380c92dafdb979459985092663abbf2a88a1a60771e070b52f34c32d819b3",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-005-max",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-006-random-init",
+      "suite": "random",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/exp006_random.yaml",
+      "resolved_config": "records/EXP-006-random-init/config.yaml",
+      "resolved_config_sha256": "2954b39e1984d7febfada79dd648c436274cf9d13a1552ed986d20b1fb8c15af",
+      "run": "records/EXP-006-random-init",
+      "completed_record": "records/EXP-006-random-init/completed.json",
+      "checkpoint": "checkpoints/EXP-006-random-init.pt",
+      "checkpoint_sha256": "c3d24c65d37e564ac1e263ff5d7013b8b4544f04412de5e65c79e40a1ba15b6a",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-006-random-init",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-007-cross-error",
+      "suite": "cross_uv",
+      "model_kind": "cross",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/extensions/exp007_cross_error.yaml",
+      "resolved_config": "records/EXP-007-cross-error/config.yaml",
+      "resolved_config_sha256": "2610e6ca7d45c6e986f37161acc67644a594873fea6a709836cc538721473d21",
+      "run": "records/EXP-007-cross-error",
+      "completed_record": "records/EXP-007-cross-error/completed.json",
+      "checkpoint": "checkpoints/EXP-007-cross-error.pt",
+      "checkpoint_sha256": "019925eda69156d888051de26bafbc44fcc13b98c5d5637688abe3444722b655",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-007-cross-error",
+      "model_code": "src/detection/extension_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-007-cross-rgb",
+      "suite": "cross_uv",
+      "model_kind": "cross",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/extensions/exp007_cross_rgb.yaml",
+      "resolved_config": "records/EXP-007-cross-rgb/config.yaml",
+      "resolved_config_sha256": "2aea44fea79c608ace5fe29b39518d167588daf2584206d95a99475193986ab1",
+      "run": "records/EXP-007-cross-rgb",
+      "completed_record": "records/EXP-007-cross-rgb/completed.json",
+      "checkpoint": "checkpoints/EXP-007-cross-rgb.pt",
+      "checkpoint_sha256": "2b74ce415abbdcfa5ef8dd74b0e0c92c8b55e1ed03e69cb9b9a0a4ae84893e89",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-007-cross-rgb",
+      "model_code": "src/detection/extension_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-008-no-concat-error",
+      "suite": "cross_uv",
+      "model_kind": "cross",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/extensions/exp008_no_concat_error.yaml",
+      "resolved_config": "records/EXP-008-no-concat-error/config.yaml",
+      "resolved_config_sha256": "7ffc2f18c27eea6701fb0b54ca86894ef12e83902c022ee30c90186eae322115",
+      "run": "records/EXP-008-no-concat-error",
+      "completed_record": "records/EXP-008-no-concat-error/completed.json",
+      "checkpoint": "checkpoints/EXP-008-no-concat-error.pt",
+      "checkpoint_sha256": "ecb83b5bfa3872eb8bcbd43d2aa315518ae2fb253279b0044ec64b05e28b98a6",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-008-no-concat-error",
+      "model_code": "src/detection/extension_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-008-no-concat-rgb",
+      "suite": "cross_uv",
+      "model_kind": "cross",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/extensions/exp008_no_concat_rgb.yaml",
+      "resolved_config": "records/EXP-008-no-concat-rgb/config.yaml",
+      "resolved_config_sha256": "f12d6e0aaa8b4f2ffc22f10be731de7bf5eb20e894171998612279f093eb8ed9",
+      "run": "records/EXP-008-no-concat-rgb",
+      "completed_record": "records/EXP-008-no-concat-rgb/completed.json",
+      "checkpoint": "checkpoints/EXP-008-no-concat-rgb.pt",
+      "checkpoint_sha256": "f70772e783e1c3f0d824e75880d6afd70e1f360b6d946a7026d6957704b05d20",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-008-no-concat-rgb",
+      "model_code": "src/detection/extension_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-009-original-uv",
+      "suite": "cross_uv",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/extensions/exp009_original_uv.yaml",
+      "resolved_config": "records/EXP-009-original-uv/config.yaml",
+      "resolved_config_sha256": "d3171bb99bd437a8f3e903c9c96a353e9fa47bd3a52a90a30cbe1ff87f68b667",
+      "run": "records/EXP-009-original-uv",
+      "completed_record": "records/EXP-009-original-uv/completed.json",
+      "checkpoint": "checkpoints/EXP-009-original-uv.pt",
+      "checkpoint_sha256": "5528dc0b67ae1e96c0eabc0da6aaf407aa9eea600bb0180d6740ad54b19dbb71",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-009-original-uv",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-009-reconstruction-uv",
+      "suite": "cross_uv",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/extensions/exp009_reconstruction_uv.yaml",
+      "resolved_config": "records/EXP-009-reconstruction-uv/config.yaml",
+      "resolved_config_sha256": "79cf19fc0c8675a6588ea5f671946c9c9aabe68c555af477e038050aee1f3ee3",
+      "run": "records/EXP-009-reconstruction-uv",
+      "completed_record": "records/EXP-009-reconstruction-uv/completed.json",
+      "checkpoint": "checkpoints/EXP-009-reconstruction-uv.pt",
+      "checkpoint_sha256": "5766ad806ae2d85a2567373276902394a0362ec09e2c219d58f010e32f505ac4",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-009-reconstruction-uv",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-010-normalized-error-gate",
+      "suite": "gate_fix",
+      "model_kind": "normalized_gate",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/exp010_normalized_error_gate.yaml",
+      "resolved_config": "records/EXP-010-normalized-error-gate/config.yaml",
+      "resolved_config_sha256": "85c0ddeee66c66b46bbde4a16ef38dc9a086e535fbc089fb3981c27ec97b6441",
+      "run": "records/EXP-010-normalized-error-gate",
+      "completed_record": "records/EXP-010-normalized-error-gate/completed.json",
+      "checkpoint": "checkpoints/EXP-010-normalized-error-gate.pt",
+      "checkpoint_sha256": "14f9c63a1eef810c6f30939e7aa96c23101c8bc343c0ac2cfd02fe4956ae3caa",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-010-normalized-error-gate",
+      "model_code": "src/detection/normalized_gate_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-011-rgb-shared-error-target",
+      "suite": "coordinates",
+      "model_kind": "two_stream",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/exp011_rgb_error_target.yaml",
+      "resolved_config": "records/EXP-011-rgb-shared-error-target/config.yaml",
+      "resolved_config_sha256": "e2e3e5ebc8b993a0aa9fc990f075e10329d4acc5d0e6fd52962ec0b166eadea0",
+      "run": "records/EXP-011-rgb-shared-error-target",
+      "completed_record": "records/EXP-011-rgb-shared-error-target/completed.json",
+      "checkpoint": "checkpoints/EXP-011-rgb-shared-error-target.pt",
+      "checkpoint_sha256": "8aac75ee4c8adbcf346af6de5307e11ea9a7cd176797cb98e70677892fd941d0",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-011-rgb-shared-error-target",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-012-original-uv-shared-error-target",
+      "suite": "coordinates",
+      "model_kind": "two_stream",
+      "original_input": "original_uv",
+      "requires_error": true,
+      "config": "configs/exp012_original_uv_error_target.yaml",
+      "resolved_config": "records/EXP-012-original-uv-shared-error-target/config.yaml",
+      "resolved_config_sha256": "1aa4b5a855d86406e55977acc30f4af2fc4089bbef2fb633cfa685a2fc7513a7",
+      "run": "records/EXP-012-original-uv-shared-error-target",
+      "completed_record": "records/EXP-012-original-uv-shared-error-target/completed.json",
+      "checkpoint": "checkpoints/EXP-012-original-uv-shared-error-target.pt",
+      "checkpoint_sha256": "0b9a81172fb490f71cab65df98887fe1f64788bf2c88bc8cefefba698e5803ad",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-012-original-uv-shared-error-target",
+      "model_code": "src/detection/ablation_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-013-channel-scale-shift",
+      "suite": "affine",
+      "model_kind": "affine",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/exp013_channel_scale_shift.yaml",
+      "resolved_config": "records/EXP-013-channel-scale-shift/config.yaml",
+      "resolved_config_sha256": "ffe09bbb833cf53f1aa88e5d870413d8c545b93aea7f0bf794bfa14a1dd924af",
+      "run": "records/EXP-013-channel-scale-shift",
+      "completed_record": "records/EXP-013-channel-scale-shift/completed.json",
+      "checkpoint": "checkpoints/EXP-013-channel-scale-shift.pt",
+      "checkpoint_sha256": "544a449294f91dcd4b2a4f7b917ac81f261070d92229dd2e8afc49a4861ffebc",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-013-channel-scale-shift",
+      "model_code": "src/detection/affine_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-014-channel-shift-only",
+      "suite": "affine",
+      "model_kind": "affine",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "configs/exp014_channel_shift_only.yaml",
+      "resolved_config": "records/EXP-014-channel-shift-only/config.yaml",
+      "resolved_config_sha256": "a223ec963f9255f5918d39a508e968ece7881c45f98839e077aa450f93914e08",
+      "run": "records/EXP-014-channel-shift-only",
+      "completed_record": "records/EXP-014-channel-shift-only/completed.json",
+      "checkpoint": "checkpoints/EXP-014-channel-shift-only.pt",
+      "checkpoint_sha256": "4c32baed3666d195ffd390a28642718da4a3d76fec80977120597ef308df0e26",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-014-channel-shift-only",
+      "model_code": "src/detection/affine_model.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5
+      }
+    },
+    {
+      "id": "EXP-015-rgb-only",
+      "suite": "rgb_only",
+      "model_kind": "rgb_only",
+      "original_input": "rgb_crop",
+      "requires_error": false,
+      "config": "configs/exp015_rgb_only.yaml",
+      "resolved_config": "records/EXP-015-rgb-only/config.yaml",
+      "resolved_config_sha256": "568d9b46e2e79e00e53d5de531250a6610ac66dc69fc5f181fcccb39f61364b7",
+      "run": "records/EXP-015-rgb-only",
+      "completed_record": "records/EXP-015-rgb-only/completed.json",
+      "checkpoint": "checkpoints/EXP-015-rgb-only.pt",
+      "checkpoint_sha256": "e959bf95657522b9c2f808a2a19ce2891e5b42adb05bafe5659f0bdee5fc40e8",
+      "checkpoint_selection": "best_validation_roc_auc",
+      "evaluation_folder": "records/EXP-015-rgb-only",
+      "model_code": "src/detection/rgb_baseline.py",
+      "split_counts": {
+        "train": 3050,
+        "validation": 1526,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "alpha": 0.5,
+        "formula": "cross_entropy_only"
+      }
+    },
+    {
+      "id": "FINAL",
+      "suite": "final",
+      "model_kind": "final",
+      "original_input": "rgb_crop",
+      "requires_error": true,
+      "config": "final_pipeline/configs/final.yaml",
+      "resolved_config": "records/FINAL/config.json",
+      "resolved_config_sha256": "5584e5e8f2e3e679e5960278ff746833e7b0a0a157e00d10f0ff63d31c5e4128",
+      "run": "records/FINAL",
+      "completed_record": "records/FINAL/completed.json",
+      "checkpoint": "checkpoints/FINAL.pt",
+      "checkpoint_sha256": "be124997e621daf0aa21275706d4395aff07f7bfe30495bc2aa7909d523a12ea",
+      "checkpoint_selection": "fixed_epoch_30_train_plus_validation",
+      "evaluation_folder": "records/FINAL",
+      "model_code": "final_pipeline/fd2final/model.py",
+      "split_counts": {
+        "train": 4576,
+        "validation": 0,
+        "test": 508
+      },
+      "loss": {
+        "classification": "cross_entropy",
+        "attention": "L1",
+        "lambda_attention": 0.5,
+        "formula": "CE + lambda_attention * Attention L1"
+      }
+    }
+  ],
+  "suites": {
+    "baseline": {
+      "trainer": "portable_train.py",
+      "profile": "configs/full_training_v1.yaml",
+      "model_configs": {
+        "EXP-001": "configs/exp001.yaml",
+        "EXP-002": "configs/exp002.yaml"
+      },
+      "original_run": "experiments/FULL-20261116T090054Z-seed42-v1",
+      "models": [
+        "EXP-001",
+        "EXP-002"
+      ],
+      "preflight_note": "Portable structure/loss/gradient checks; new runs only. Model math and frozen split preserved.",
+      "historical_trainer": "scripts/train_full.py"
+    },
+    "ablation": {
+      "trainer": "portable_train.py",
+      "profile": "configs/ablation_suite_v1.yaml",
+      "model_configs": {
+        "EXP-003-multiplicative": "configs/ablations/exp003_multiplicative.yaml",
+        "EXP-003-identity": "configs/ablations/exp003_identity.yaml",
+        "EXP-004-alpha025": "configs/ablations/exp004_alpha025.yaml",
+        "EXP-004-alpha075": "configs/ablations/exp004_alpha075.yaml",
+        "EXP-004-alpha100": "configs/ablations/exp004_alpha100.yaml",
+        "EXP-005-mean": "configs/ablations/exp005_mean.yaml",
+        "EXP-005-max": "configs/ablations/exp005_max.yaml"
+      },
+      "original_run": "experiments/SUITE-20261117T014110+0900-seed42-v1",
+      "models": [
+        "EXP-003-multiplicative",
+        "EXP-003-identity",
+        "EXP-004-alpha025",
+        "EXP-004-alpha075",
+        "EXP-004-alpha100",
+        "EXP-005-mean",
+        "EXP-005-max"
+      ],
+      "preflight_note": "Portable structure/loss/gradient checks; new runs only. Model math and frozen split preserved.",
+      "historical_trainer": "scripts/train_ablation_suite.py"
+    },
+    "random": {
+      "trainer": "portable_train.py",
+      "profile": "configs/random_training_v1.yaml",
+      "model_configs": {
+        "EXP-006-random-init": "configs/exp006_random.yaml"
+      },
+      "original_run": "experiments/RANDOM-20261117T161622+0900-seed42-v1",
+      "models": [
+        "EXP-006-random-init"
+      ],
+      "preflight_note": "Portable structure/loss/gradient checks; new runs only. Model math and frozen split preserved.",
+      "historical_trainer": "scripts/train_random.py"
+    },
+    "cross_uv": {
+      "trainer": "portable_train.py",
+      "profile": "configs/extension_suite_v1.yaml",
+      "model_configs": {
+        "EXP-007-cross-error": "configs/extensions/exp007_cross_error.yaml",
+        "EXP-007-cross-rgb": "configs/extensions/exp007_cross_rgb.yaml",
+        "EXP-008-no-concat-error": "configs/extensions/exp008_no_concat_error.yaml",
+        "EXP-008-no-concat-rgb": "configs/extensions/exp008_no_concat_rgb.yaml",
+        "EXP-009-original-uv": "configs/extensions/exp009_original_uv.yaml",
+        "EXP-009-reconstruction-uv": "configs/extensions/exp009_reconstruction_uv.yaml"
+      },
+      "original_run": "experiments/EXT-20261117T220121+0900-seed42-v1",
+      "models": [
+        "EXP-007-cross-error",
+        "EXP-007-cross-rgb",
+        "EXP-008-no-concat-error",
+        "EXP-008-no-concat-rgb",
+        "EXP-009-original-uv",
+        "EXP-009-reconstruction-uv"
+      ],
+      "preflight_note": "Portable structure/loss/gradient checks; new runs only. Model math and frozen split preserved.",
+      "historical_trainer": "scripts/train_extensions.py"
+    },
+    "gate_fix": {
+      "trainer": "portable_train.py",
+      "profile": "configs/gate_fix_training_v1.yaml",
+      "model_configs": {
+        "EXP-010-normalized-error-gate": "configs/exp010_normalized_error_gate.yaml"
+      },
+      "original_run": "experiments/GATEFIX-20261118T015452+0900-seed42-v1",
+      "models": [
+        "EXP-010-normalized-error-gate"
+      ],
+      "preflight_note": "Portable structure/loss/gradient checks; new runs only. Model math and frozen split preserved.",
+      "historical_trainer": "scripts/train_gate_fix.py"
+    },
+    "coordinates": {
+      "trainer": "portable_train.py",
+      "profile": "configs/coordinate_suite_v1.yaml",
+      "model_configs": {
+        "EXP-011-rgb-shared-error-target": "configs/exp011_rgb_error_target.yaml",
+        "EXP-012-original-uv-shared-error-target": "configs/exp012_original_uv_error_target.yaml"
+      },
+      "original_run": "experiments/COORD-20261121T204554+0900-seed42-v1",
+      "models": [
+        "EXP-011-rgb-shared-error-target",
+        "EXP-012-original-uv-shared-error-target"
+      ],
+      "preflight_note": "Portable structure/loss/gradient checks; new runs only. Model math and frozen split preserved.",
+      "historical_trainer": "scripts/train_coordinate_suite.py"
+    },
+    "affine": {
+      "trainer": "portable_train.py",
+      "profile": "configs/affine_suite_v1.yaml",
+      "model_configs": {
+        "EXP-013-channel-scale-shift": "configs/exp013_channel_scale_shift.yaml",
+        "EXP-014-channel-shift-only": "configs/exp014_channel_shift_only.yaml"
+      },
+      "original_run": "experiments/AFFINE-20261126T202028+0900-seed42-v1",
+      "models": [
+        "EXP-013-channel-scale-shift",
+        "EXP-014-channel-shift-only"
+      ],
+      "preflight_note": "Portable structure/loss/gradient checks; new runs only. Model math and frozen split preserved.",
+      "historical_trainer": "scripts/train_affine_suite.py"
+    },
+    "rgb_only": {
+      "trainer": "portable_train.py",
+      "profile": "configs/rgb_only_training_v1.yaml",
+      "model_configs": {
+        "EXP-015-rgb-only": "configs/exp015_rgb_only.yaml"
+      },
+      "original_run": "experiments/RGB-ONLY-20261203T000522+0900-seed42-v1",
+      "models": [
+        "EXP-015-rgb-only"
+      ],
+      "preflight_note": "Portable structure/loss/gradient checks; new runs only. Model math and frozen split preserved.",
+      "historical_trainer": "scripts/train_rgb_only.py"
+    },
+    "final": {
+      "trainer": "final_pipeline/train.py",
+      "profile": "final_pipeline/configs/final.yaml",
+      "models": [
+        "FINAL"
+      ],
+      "original_run": "/final/runs/FINAL-20261126T210624+0900-seed42-v1",
+      "preflight_note": "Portable structure/loss/gradient checks; new runs only. Model math and frozen split preserved.",
+      "historical_trainer": "final_pipeline/train.py"
+    }
+  },
+  "aliases": {
+    "EXP-003-residual": "EXP-002",
+    "EXP-004-alpha050": "EXP-002",
+    "EXP-005-concat_1x1": "EXP-002",
+    "EXP-009-error-difference": "EXP-002"
+  },
+  "diagnostics": {},
+  "external_assets": {
+    "data": "Provide --data-root; images are not bundled."
+  },
+  "notes": [
+    "Model checkpoints and frozen split files included. Original run paths inside provenance/completed metadata are historical only.",
+    "Selected best/final weights are included; original last optimizer states are not. New portable runs can resume their own last.pt.",
+    "All comparisons use the original model/data/loss implementations with a portable training coordinator. Old trainer snapshots are reference only."
+  ]
+}

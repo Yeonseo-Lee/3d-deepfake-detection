@@ -1,0 +1,45 @@
+base: full_training_v1.yaml
+version: CROSS-UV-SUITE-001
+experiment_order: [EXP-007-cross-error, EXP-007-cross-rgb, EXP-008-no-concat-error, EXP-008-no-concat-rgb, EXP-009-original-uv, EXP-009-reconstruction-uv]
+model_configs:
+  - configs/extensions/exp007_cross_error.yaml
+  - configs/extensions/exp007_cross_rgb.yaml
+  - configs/extensions/exp008_no_concat_error.yaml
+  - configs/extensions/exp008_no_concat_rgb.yaml
+  - configs/extensions/exp009_original_uv.yaml
+  - configs/extensions/exp009_reconstruction_uv.yaml
+reuse_run: experiments/FULL-20261116T090054Z-seed42-v1
+reference_test_run: experiments/SUITE-20261117T014110+0900-seed42-v1
+data_scope:
+  test_images_allowed: true
+  test_images: 508
+test_protocol:
+  evaluate_after_all_training: true
+  checkpoint: validation_auc_best
+  threshold: fixed_argmax_two_logits
+  targets_allowed: false
+  batchnorm_calibration_allowed: false
+  choose_suite_winner_from: validation_only_before_test
+  existing_test_set_is_followup_comparison: true
+preflight:
+  optimizer_steps: 300
+  evaluate_every_steps: 30
+  samples: 24
+  learning_rate: same_as_full_initial_lr
+  scheduler: none_for_discarded_small_fit
+  classification_ce_max: 0.05
+  classification_accuracy_min: 1.0
+  attention_reduction_min: 0.3
+  trained_weights_discarded: true
+  acceptance_basis: structure_and_gradient_checks_plus_train_mode_memorization_and_original_eval_attention_reduction
+  original_eval_ce_and_accuracy: reported_separately_not_relabeled_as_passed
+  prior_bn_gap_diagnostic: validations/VERIFY-EXT-20261117T213926+0900/bn_gap_diagnostic.json
+progress:
+  enabled: true
+  mininterval_seconds: 1.0
+controls:
+  EXP-009-error-difference: EXP-002
+  cross_error_concat_reference: EXP-002
+  cross_rgb_concat_reference: EXP-002
+  no_concat_error_reference: EXP-007-cross-error
+  no_concat_rgb_reference: EXP-007-cross-rgb

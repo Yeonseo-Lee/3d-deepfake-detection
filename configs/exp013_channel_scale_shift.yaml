@@ -1,0 +1,15 @@
+base: exp002.yaml
+experiment_id: EXP-013-channel-scale-shift
+model:
+  attention:
+    mode: channel_spatial_affine
+  affine:
+    scale_enabled: true
+    spatial_mode: per_channel_per_position
+    scale_parameterization: one_plus_linear_delta
+    shift_parameterization: linear_signed
+    kernel_size: 3
+    output_weight_init: 0.0
+    output_bias_init: 0.0
+    auxiliary_target_head: shared_hidden_single_channel
+    auxiliary_applied_to_features: false

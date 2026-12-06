@@ -1,0 +1,4 @@
+base: extension_common.yaml
+experiment_id: EXP-009-reconstruction-uv
+attention_target:
+  error_source: reconstruction_uv

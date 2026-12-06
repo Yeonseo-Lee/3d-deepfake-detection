@@ -1,0 +1,66 @@
+version: FULL-TRAIN-001
+seed: 42
+experiment_order: [EXP-001, EXP-002]
+model_configs: [configs/exp001.yaml, configs/exp002.yaml]
+data_scope:
+  train_images: 3050
+  validation_images: 1526
+  test_images_allowed: false
+initialization: original_locked_imagenet_weights_fresh_for_each_experiment
+optimization:
+  optimizer: AdamW
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  foreach: false
+  batch_size: 8
+  max_epochs: 30
+  scheduler: cosine_per_epoch
+  minimum_learning_rate: 1.0e-6
+  early_stopping_patience: 7
+  early_stopping_min_delta: 0.0
+  selection_metric: validation.overall.roc_auc
+  selection_direction: maximize
+  ties: retain_earlier_best
+  gradient_clipping: null
+  precision: float32
+  augmentation: none
+  batchnorm: normal_train_mode
+  drop_last: false
+evaluation:
+  batch_size: 8
+  baseline_epoch_zero: true
+  epoch_zero_eligible_for_best: false
+  roc_score: fake_logit_minus_real_logit
+  train_metrics: online_predictions_during_epoch
+  validation_metrics: frozen_epoch_model_eval_mode
+  classification: argmax_two_logits
+  attention_aggregation: eligible_sample_mean_per_branch_then_active_branch_mean
+batchnorm_diagnostics:
+  every_epochs: 1
+  train_probe_source: experiments/OVERFIT-20261116T071934Z-seed42-v1/subset_samples.csv
+  train_probe_images: 24
+  calibration_images: 192
+  calibration_sampling_seed: 42
+  calibration_passes: 1
+  calibration_batch_size: 8
+  calibration_momentum: cumulative_average_after_reset
+  calibration_source: train_only
+  validation_calibrated_auc_is_diagnostic_only: true
+  restore_original_buffers_and_momentum: true
+logging:
+  step_log_every: 1
+  module_gradient_every_steps: 50
+  console_progress_every_steps: 100
+  checkpoint_retention: [best, last]
+  prediction_retention: [best, last]
+  attention_visualization_retention: [best, last]
+  visualization_fake_per_dataset_per_branch: 2
+runtime:
+  device: cuda:0
+  cpu_threads: 4
+  preload_threads: 8
+  preload_progress_every: 500
+  memory_cache: native_targets_and_inputs_in_ram_only
+  dataloader_workers: 0

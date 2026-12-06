@@ -1,0 +1,63 @@
+seed: 42
+data:
+  lock: locks/data_v1.json
+  lock_sha256: 392b53d373f00fdd4b8116c0f2609e58180027ed6653d5372ee8cdf5af446fe3
+input:
+  size: 299
+  resize_mode: direct
+  interpolation: bicubic
+  mean:
+  - 0.5
+  - 0.5
+  - 0.5
+  std:
+  - 0.5
+  - 0.5
+  - 0.5
+  augmentation: none
+model:
+  name: legacy_xception.tf_in1k
+  pretrained_lock: locks/xception_imagenet_v1.json
+  pretrained_lock_sha256: d2ef8ee5b9f25ae9e9ccc422a3858a758116500f3f94f207f2d36334d6db0fb1
+  split_after_block: 7
+  num_classes: 2
+  dropout: 0.0
+  classifier_init_std: 0.01
+  fusion:
+    type: concat_1x1
+    initialization: mean_identity
+  attention:
+    enabled: true
+    mode: identity
+    hidden_channels: 128
+    spatial_kernel: 3
+    output_weight_std: 0.001
+    output_bias: -2.0
+loss:
+  classification: cross_entropy
+  attention: L1
+  alpha: 0.5
+verification:
+  device: cuda:0
+  batch_size: 8
+  cpu_threads: 4
+  atol: 1.0e-05
+  rtol: 1.0e-05
+  optimizer_steps: 0
+future_training_defaults:
+  status: not_started_trainer_not_implemented_in_this_step
+  optimizer: AdamW
+  lr: 0.0001
+  weight_decay: 0.0001
+  epochs: 30
+  batch_size: 8
+  early_stopping_patience: 7
+  selection_metric: validation_roc_auc
+  scheduler: cosine
+  minimum_lr: 1.0e-06
+  augmentation: none
+  precision: float32
+  checkpoint_retention:
+  - best
+  - last
+experiment_id: EXP-003-identity

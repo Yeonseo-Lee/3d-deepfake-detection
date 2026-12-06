@@ -1,0 +1,6 @@
+base: extension_common.yaml
+experiment_id: EXP-007-cross-error
+model:
+  cross_attention:
+    enabled: true
+    query: error

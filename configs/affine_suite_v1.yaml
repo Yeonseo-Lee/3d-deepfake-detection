@@ -1,0 +1,29 @@
+base: full_training_v1.yaml
+version: CHANNEL-SPATIAL-AFFINE-001
+experiment_order: [EXP-013-channel-scale-shift, EXP-014-channel-shift-only]
+model_configs: [configs/exp013_channel_scale_shift.yaml, configs/exp014_channel_shift_only.yaml]
+reuse_run: experiments/FULL-20261116T090054Z-seed42-v1
+reference_test_run: experiments/SUITE-20261117T014110+0900-seed42-v1
+data_scope:
+  test_images_allowed: true
+  test_images: 508
+test_protocol:
+  evaluate_after_all_training: true
+  checkpoint: validation_auc_best
+  threshold: fixed_argmax_two_logits
+  targets_allowed: false
+  batchnorm_calibration_allowed: false
+  choose_suite_winner_from: validation_only_before_test
+  existing_test_set_is_followup_comparison: true
+preflight:
+  optimizer_steps: 300
+  evaluate_every_steps: 30
+  samples: 24
+  classification_ce_max: 0.05
+  classification_accuracy_min: 1.0
+  attention_reduction_min: 0.3
+  trained_weights_discarded: true
+  acceptance_basis: structure_gradient_mask_checks_and_train_mode_memorization_and_eval_auxiliary_reduction
+progress:
+  enabled: true
+  mininterval_seconds: 1.0

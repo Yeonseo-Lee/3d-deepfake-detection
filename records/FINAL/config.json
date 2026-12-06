@@ -1,0 +1,144 @@
+{
+  "seed": 42,
+  "input": {
+    "size": 299,
+    "resize_mode": "direct",
+    "interpolation": "bicubic",
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "augmentation": "none"
+  },
+  "model": {
+    "name": "legacy_xception.tf_in1k",
+    "split_after_block": 7,
+    "num_classes": 2,
+    "dropout": 0.0,
+    "classifier_init_std": 0.01,
+    "fusion": {
+      "type": "none",
+      "initialization": "mean_identity"
+    },
+    "attention": {
+      "enabled": true,
+      "mode": "residual",
+      "hidden_channels": 128,
+      "spatial_kernel": 3,
+      "output_weight_std": 0.001,
+      "output_bias": -2.0
+    },
+    "cross_attention": {
+      "enabled": true,
+      "query": "rgb",
+      "classifier_path": "query_only",
+      "projection_dimension": 128,
+      "heads": 4,
+      "dropout": 0.0,
+      "qkv_normalization": "layer_norm_without_affine",
+      "layer_norm_epsilon": 1e-05,
+      "context_init_std": 0.001
+    },
+    "pretrained": {
+      "file": "weights/xception-43020ad28.pth",
+      "sha256": "43020ad2812c333d9f8e202b9fef94e579d07addb6582d69a1f68bbaec21aa90",
+      "timm_version": "1.0.26",
+      "source_sha256": "724f64aa5e0bf5747b73495d21e0396d44199db517e6b3c94a58b74f2cb814ad"
+    }
+  },
+  "experiment_id": "FINAL-cross-rgb-no-concat-original-uv-lambda05",
+  "attention_target": {
+    "rgb_source": "crop_difference",
+    "error_source": "original_uv",
+    "normalization": "fixed_uint8_full_scale"
+  },
+  "loss": {
+    "classification": "cross_entropy",
+    "attention": "L1",
+    "lambda_attention": 0.5,
+    "formula": "CE + lambda_attention * Attention L1"
+  },
+  "optimization": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "foreach": false,
+    "batch_size": 8,
+    "max_epochs": 30,
+    "scheduler": "cosine_per_epoch",
+    "minimum_learning_rate": 1e-06,
+    "early_stopping_patience": null,
+    "early_stopping_min_delta": 0.0,
+    "selection_metric": null,
+    "selection_direction": null,
+    "ties": null,
+    "gradient_clipping": null,
+    "precision": "float32",
+    "augmentation": "none",
+    "batchnorm": "normal_train_mode",
+    "drop_last": false
+  },
+  "evaluation": {
+    "batch_size": 8,
+    "baseline_epoch_zero": false,
+    "epoch_zero_eligible_for_best": false,
+    "roc_score": "fake_logit_minus_real_logit",
+    "train_metrics": "online_predictions_during_epoch",
+    "validation_metrics": "frozen_epoch_model_eval_mode",
+    "classification": "argmax_two_logits",
+    "attention_aggregation": "eligible_sample_mean_per_branch_then_active_branch_mean",
+    "checkpoint": "fixed_final_epoch",
+    "test_after_training": true
+  },
+  "runtime": {
+    "device": "cuda:0",
+    "cpu_threads": 4,
+    "preload_threads": 8,
+    "preload_progress_every": 500,
+    "memory_cache": true,
+    "dataloader_workers": 0
+  },
+  "logging": {
+    "module_gradient_every_steps": 50,
+    "step_log_every": 1,
+    "visualization_every_epochs": 5,
+    "checkpoint_retention": [
+      "last",
+      "final"
+    ],
+    "attention_visualization_max": 0.1
+  },
+  "progress": {
+    "mininterval_seconds": 1.0
+  },
+  "model_configs": [
+    "configs/final.yaml"
+  ],
+  "preflight": {
+    "steps": 300,
+    "subset_images": 24,
+    "minimum_relative_ce_decrease": 0.5,
+    "minimum_relative_attention_decrease": 0.5
+  },
+  "data": {
+    "root": "/workspace/data",
+    "train": "manifests/train.csv",
+    "test": "manifests/test.csv",
+    "lock": "manifests/lock.json",
+    "policy": "configs/data_policy.yaml",
+    "source_hashes": "manifests/source_hashes.json",
+    "train_images": 4576,
+    "test_images": 508
+  }
+}

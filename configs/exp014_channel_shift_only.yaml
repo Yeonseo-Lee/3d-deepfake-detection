@@ -1,0 +1,5 @@
+base: exp013_channel_scale_shift.yaml
+experiment_id: EXP-014-channel-shift-only
+model:
+  affine:
+    scale_enabled: false

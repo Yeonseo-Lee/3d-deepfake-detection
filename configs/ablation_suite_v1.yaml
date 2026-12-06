@@ -1,0 +1,35 @@
+base: full_training_v1.yaml
+version: ABLATION-SUITE-001
+experiment_order: [EXP-003-multiplicative, EXP-003-identity, EXP-004-alpha025, EXP-004-alpha075, EXP-004-alpha100, EXP-005-mean, EXP-005-max]
+model_configs:
+  - ablations/exp003_multiplicative.yaml
+  - ablations/exp003_identity.yaml
+  - ablations/exp004_alpha025.yaml
+  - ablations/exp004_alpha075.yaml
+  - ablations/exp004_alpha100.yaml
+  - ablations/exp005_mean.yaml
+  - ablations/exp005_max.yaml
+reuse_run: experiments/FULL-20261116T090054Z-seed42-v1
+data_scope:
+  test_images_allowed: true
+  test_images: 508
+test_protocol:
+  evaluate_after_all_training: true
+  checkpoint: validation_auc_best
+  threshold: fixed_argmax_two_logits
+  targets_allowed: false
+  batchnorm_calibration_allowed: false
+  choose_suite_winner_from: validation_only_before_test
+preflight:
+  subset_source: experiments/OVERFIT-20261116T071934Z-seed42-v1/subset_samples.csv
+  optimizer_steps: 30
+  shape_atol: 1.0e-5
+  shape_rtol: 1.0e-5
+progress:
+  enabled: true
+  mininterval_seconds: 1.0
+  watcher_poll_seconds: 0.5
+controls:
+  EXP-003-residual: EXP-002
+  EXP-004-alpha050: EXP-002
+  EXP-005-concat_1x1: EXP-002

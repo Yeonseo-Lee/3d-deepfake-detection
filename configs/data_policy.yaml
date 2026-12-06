@@ -1,0 +1,100 @@
+version: ATTENTION-SPLIT-001
+seed: 42
+workers: 4
+opencv_threads: 1
+expected_pairs: 2542
+expected_images: 5084
+datasets:
+  ffpp:
+    rgb_root: /workspace/data/ffpp_crop
+    error_root: /workspace/data/ffpp_errormap
+    prefix: ffpp_
+    expected_pairs: 1000
+  celebdf:
+    rgb_root: /workspace/data/celebdf
+    error_root: /workspace/data/celebdf_errormap
+    prefix: celebdf_synthesis_
+    expected_pairs: 542
+  deeperforensics:
+    rgb_root: /workspace/data/deeperforensics-1.0_crop256/ffpp
+    error_root: /workspace/data/deeperforensics-1.0_errormaps/ffpp
+    prefix: ffpp_DeeperForensics_
+    expected_pairs: 1000
+metadata:
+  ffpp_conversion: ../metadata/ffpp_conversion_dict.json
+  previous_review: ../metadata/rgb_review_57.csv
+  previous_audit: ../metadata/alignment_audit.json
+split:
+  ratios: [0.6, 0.3, 0.1]
+  names: [train, validation, test]
+  group_target_video: true
+  group_ffpp_both_source_videos: true
+  group_same_youtube_original: true
+  group_cross_dataset_ffpp_deeper_target: true
+  group_exact_rgb_pixel_duplicates: true
+  identity_disjoint: false
+  method: seeded_component_subset_sum
+  allocation_order: [test, validation, train]
+  family_targets_in_pairs:
+    ffpp_deeper: [1200, 600, 200]
+    celebdf: [325, 163, 54]
+attention:
+  supervise_label: 1
+  require_same_split_pair: true
+  require_confirmed_video_pair_rule: true
+  frame_number_policy: unknown_recorded_not_invented
+  no_registration_correction: true
+  rgb:
+    native_size: 256
+    working_size: 128
+    roi_widths_native: [32, 40, 48]
+    primary_roi_width_native: 40
+    max_translation_native_px: 2.0
+    max_roi_estimate_disagreement_native_px: 1.0
+    min_unshifted_outer_ncc: 0.90
+    exclude_previous_review_57: true
+    ecc_iterations: 50
+    ecc_epsilon: 0.00001
+    ecc_gaussian_size: 5
+  error:
+    native_size: 1024
+    working_size: 256
+    erosion_kernels_working: [3, 5, 7]
+    primary_erosion_kernel_working: 5
+    excluded_seam_columns_working: [127, 128, 129]
+    max_translation_native_px: 4.0
+    max_original_reconstruction_disagreement_native_px: 3.0
+    max_erosion_estimate_disagreement_native_px: 4.0
+    min_unshifted_uv_ncc: 0.90
+    min_visibility_iou: 0.90
+    min_valid_canvas_fraction: 0.05
+    min_retained_common_visibility_fraction: 0.70
+    require_stored_pair_difference_exact: true
+    require_stored_pair_mask_exact: true
+    ecc_iterations: 100
+    ecc_epsilon: 0.00001
+    ecc_gaussian_size: 5
+  target:
+    rgb: mean_channels(abs(fake_rgb_float32-real_rgb_float32))/255
+    error: abs(fake_error_gray_float32-real_error_gray_float32)/255
+    normalization: fixed_uint8_full_scale
+    scale: 255.0
+    per_pair_minmax: false
+    minimum_signal_gate: false
+    uv_valid_mask: eroded_common_visibility_minus_seam
+    resize: area
+    mask_aware_resize: resize(T*M)/max(resize(M),epsilon)
+    mask_epsilon: 0.000001
+    minimum_resized_valid_fraction: 0.95
+    transform_rule: identical_geometric_augmentation_for_real_fake_target_and_mask_within_each_stream
+    rgb_to_uv_transform: forbidden
+    inference_uses_target: false
+  loss:
+    attention: L1
+    reduction: mean_valid_pixels_then_eligible_fake_samples_then_active_branches
+    empty_branch: skip_branch
+    no_active_branch: zero_attention_loss
+    classification: cross_entropy_all_images
+    alpha: 0.5
+    total: alpha*classification+(1-alpha)*attention
+    exp001: classification_only_without_alpha_scaling

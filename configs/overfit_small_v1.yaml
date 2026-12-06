@@ -1,0 +1,79 @@
+version: OVERFIT-SMALL-001
+seed: 42
+experiments:
+- EXP-001
+- EXP-002
+config_files:
+- configs/exp001.yaml
+- configs/exp002.yaml
+scope:
+  split: train
+  pairs_per_dataset: 4
+  samples: 24
+  distinct_content_groups: true
+  validation_images_allowed: false
+  test_images_allowed: false
+pair_quotas:
+  ffpp:
+    both: 1
+    rgb_only: 1
+    error_only: 1
+    neither: 1
+  celebdf:
+    both: 1
+    rgb_only: 1
+    error_only: 1
+    neither: 1
+  deeperforensics:
+    both: 2
+    rgb_only: 2
+optimization:
+  steps: 600
+  batch_size: 8
+  optimizer: AdamW
+  lr: 0.0001
+  weight_decay: 0.0001
+  betas:
+  - 0.9
+  - 0.999
+  eps: 1.0e-08
+  foreach: false
+  scheduler: cosine_per_optimizer_step
+  min_lr: 1.0e-06
+  early_stopping: false
+  gradient_clip: null
+  precision: float32
+  augmentation: none
+  batchnorm: normal_train_mode
+evaluation:
+  every_steps: 30
+  mode: eval_on_same_24_train_images
+  checkpoint_selection: subset_eval_total_minimum_NOT_validation_selection
+  save_only:
+  - best
+  - last
+checks:
+  classification_ce_max: 0.05
+  classification_accuracy_min: 1.0
+  attention_reduction_min: 0.3
+  spatial_baseline_relative_improvement_min: 0.05
+  target_shuffle_min_common_pixels: 4
+  reload_logits_atol: 1.0e-06
+  resume_step_atol: 1.0e-07
+  batch_independence_atol: 0.0001
+  batch_independence_rtol: 0.0001
+  saturation_low: 0.0001
+  saturation_high: 0.9999
+  bn_only_control_steps: same_as_primary
+  resume_probe_steps_per_branch: 1
+conditional_attention_probe:
+  enabled_if_spatial_check_fails: true
+  steps: 500
+  lr: 0.001
+  weight_decay: 0.0
+  purpose: diagnostic_head_only_not_a_replacement_main_result
+runtime:
+  device: cuda:0
+  cpu_threads: 4
+  num_workers: 0
+  tensor_cache: same_fixed_train_subset_only

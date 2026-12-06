@@ -1,0 +1,24 @@
+base: full_training_v1.yaml
+version: RANDOM-INIT-001
+experiment_order: [EXP-006-random-init]
+model_configs: [configs/exp006_random.yaml]
+initialization: timm_default_random_backbone_preserve_head_and_fusion_rules
+reference_run: experiments/FULL-20261116T090054Z-seed42-v1
+reference_test_run: experiments/SUITE-20261117T014110+0900-seed42-v1
+reuse_run: experiments/FULL-20261116T090054Z-seed42-v1
+reference_experiment: EXP-002
+data_scope:
+  test_images_allowed: true
+  test_images: 508
+test_protocol:
+  checkpoint: validation_auc_best
+  threshold: fixed_argmax_two_logits
+  targets_allowed: false
+  batchnorm_calibration_allowed: false
+  existing_test_set_reused_for_followup_comparison: true
+preflight:
+  optimizer_steps: 0
+  batch_size: 8
+progress:
+  enabled: true
+  mininterval_seconds: 1.0

@@ -1,0 +1,16 @@
+base: ../exp002.yaml
+model:
+  cross_attention:
+    enabled: false
+    query: error
+    classifier_path: concat_1x1
+    projection_dimension: 128
+    heads: 4
+    dropout: 0.0
+    qkv_normalization: layer_norm_without_affine
+    layer_norm_epsilon: 1.0e-5
+    context_init_std: 0.001
+attention_target:
+  error_source: error_difference
+  rgb_source: crop_difference
+  normalization: fixed_uint8_full_scale

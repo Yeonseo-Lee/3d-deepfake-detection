@@ -1,0 +1,13 @@
+base: extension_suite_v1.yaml
+version: GATE-FIX-001
+experiment_order: [EXP-010-normalized-error-gate]
+model_configs: [configs/exp010_normalized_error_gate.yaml]
+failed_reference: experiments/EXT-20261117T220121+0900-seed42-v1/EXP-008-no-concat-error
+stress_check:
+  train_epochs: 4
+  fixed_probe_images: 8
+  max_low_gate_fraction: 0.01
+  minimum_query_gradient_l2: 1.0e-9
+  minimum_classification_rgb_gradient_l2: 1.0e-8
+  error_l1_better_than_zero_map: true
+  trained_weights_discarded: true

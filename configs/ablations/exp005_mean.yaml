@@ -1,0 +1,5 @@
+base: ../exp002.yaml
+experiment_id: EXP-005-mean
+model:
+  fusion:
+    type: mean

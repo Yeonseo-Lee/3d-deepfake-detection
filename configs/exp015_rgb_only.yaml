@@ -1,0 +1,12 @@
+base: exp001.yaml
+experiment_id: EXP-015-rgb-only
+model:
+  architecture: single_stream_xception
+  input_streams: [rgb]
+  fusion:
+    type: none
+  attention:
+    enabled: false
+  initialization: retained_backbone_and_classifier_exactly_match_EXP001_seed42
+loss:
+  formula: cross_entropy_only

@@ -1,0 +1,4 @@
+base: exp002.yaml
+experiment_id: EXP-006-random-init
+model:
+  pretrained: false

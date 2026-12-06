@@ -1,0 +1,5 @@
+base: model_common.yaml
+experiment_id: EXP-001
+model:
+  attention:
+    enabled: false

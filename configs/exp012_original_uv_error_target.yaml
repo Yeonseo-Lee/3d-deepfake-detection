@@ -1,0 +1,8 @@
+base: exp002.yaml
+experiment_id: EXP-012-original-uv-shared-error-target
+coordinate_experiment:
+  original_input: original_uv
+  both_attention_targets: error_difference
+  both_supervision_flags: frozen_error_attention_loss_enabled
+  coordinate_warp: none
+  interpretation: Original_UV_feature_and_Error_target_share_UV_canvas
